@@ -3,7 +3,7 @@
 **Curso:** Internet de las Cosas — 2026-2
 **Facultad de Ingeniería — Universidad de La Sabana**
 **Challenge #1 — Equipo 1**
-**Fecha de entrega:** 22 de agosto de 2026 · **Sustentación:** semana 6 (24 o 27 de agosto de 2026)
+**Fecha de entrega:** 22 de agosto de 2026 
 
 Bienvenidos a la Wiki técnica del proyecto **SATRH**, un prototipo IoT de bajo costo, basado en ESP32, que monitorea de forma continua el nivel de un reservorio de agua, las condiciones ambientales que favorecen su evaporación y la velocidad de descenso del nivel, fusionando estas señales en un único **índice de riesgo hídrico** que se comunica localmente mediante una pantalla OLED, LEDs de estado y un buzzer — sin usar redes de comunicación.
 
