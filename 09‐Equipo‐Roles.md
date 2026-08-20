@@ -66,9 +66,9 @@ Autoevaluación del equipo frente al indicador *"Contribuir al desarrollo de las
 
 | Integrante | Nivel autoevaluado | Justificación breve |
 |---|---|---|
-| Mateo Ramírez Cabrera | Bueno / Experto *(a confirmar por el equipo)* | Entregó el esquemático completo y los tres *custom chips* de Wokwi funcionando y acoplados correctamente a la lógica del firmware. |
-| Antonio Benítez Rueda | Bueno / Experto *(a confirmar por el equipo)* | Entregó el firmware completo con la lógica de fusión de datos y la máquina de estados de alerta funcionando según lo diseñado. |
-| Jorge Andrés Rodríguez Huertas | Bueno / Experto *(a confirmar por el equipo)* | Entregó la Wiki completa, el protocolo de pruebas con verificación matemática independiente, y organizó el repositorio para su publicación. |
+| Mateo Ramírez Cabrera | Experto | Entregó el esquemático completo y los tres *custom chips* de Wokwi funcionando y acoplados correctamente a la lógica del firmware. |
+| Antonio Benítez Rueda | Experto | Entregó el firmware completo con la lógica de fusión de datos y la máquina de estados de alerta funcionando según lo diseñado. |
+| Jorge Andrés Rodríguez Huertas | Experto | Entregó la Wiki completa, el protocolo de pruebas con verificación matemática independiente, y organizó el repositorio para su publicación. |
 
 ---
 [⬅ Anterior: Uso de Inteligencia Artificial](08-Uso-de-IA.md) · [⬆ Índice](00-Home.md) · [Siguiente: Resumen ejecutivo en inglés ➡](10-English-Executive-Summary.md)
