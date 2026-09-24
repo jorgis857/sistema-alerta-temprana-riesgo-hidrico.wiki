@@ -1,3 +1,5 @@
+[⬅ Volver al índice](00-Home.md)
+
 # Conectividad en IoT — Red distribuida de monitoreo hídrico (Actividad de refuerzo #2.3)
 
 **Curso:** Internet de las Cosas — 2026-2 — Universidad de La Sabana
@@ -287,4 +289,4 @@ Es importante documentar honestamente qué cambió entre el diseño conceptual (
 [7] Este mismo repositorio: Wiki técnica del Challenge #1 — Sistema de Alerta Temprana de Riesgo Hídrico (ver `wiki/00-Home.md` del proyecto base), de donde se hereda el diseño de sensores y la lógica de fusión de cada nodo.
 
 ---
-[⬅ Volver al README](../README.md)
+[⬅ Volver al índice](00-Home.md)
