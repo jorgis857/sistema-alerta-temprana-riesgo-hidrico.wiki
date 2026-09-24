@@ -1,4 +1,4 @@
-# Conectividad en IoT — Red distribuida de monitoreo hídrico (Actividad de refuerzo #2.3)
+![alt](url)# Conectividad en IoT — Red distribuida de monitoreo hídrico (Actividad de refuerzo #2.3)
 
 **Curso:** Internet de las Cosas — 2026-2 — Universidad de La Sabana
 **Equipo 1:** Mateo Ramírez Cabrera · Antonio Benítez Rueda · Jorge Andrés Rodríguez Huertas
@@ -185,7 +185,8 @@ Cada nodo tiene 3 sensores conectados a sus puertos digitales: un **potenciómet
 
 **Topología completa armada en Packet Tracer:**
 
-![Topología completa de la red](images/01-topologia-general.png)
+<img width="940" height="481" alt="01-topologia-general" src="https://github.com/user-attachments/assets/611f14de-fbdf-4586-905d-f3578caa0da0" />
+
 
 ### 2.2 Configuración y pruebas realizadas
 
