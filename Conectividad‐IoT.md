@@ -1,4 +1,4 @@
-![alt](url)# Conectividad en IoT — Red distribuida de monitoreo hídrico (Actividad de refuerzo #2.3)
+# Conectividad en IoT — Red distribuida de monitoreo hídrico (Actividad de refuerzo #2.3)
 
 **Curso:** Internet de las Cosas — 2026-2 — Universidad de La Sabana
 **Equipo 1:** Mateo Ramírez Cabrera · Antonio Benítez Rueda · Jorge Andrés Rodríguez Huertas
