@@ -192,19 +192,23 @@ Cada nodo tiene 3 sensores conectados a sus puertos digitales: un **potenciómet
 
 **Broker MQTT en la Plataforma-IoT:** se instaló el script `mqttbroker.py` (plantilla *Global Script Project → MQTT Broker*), con el servicio activado y el usuario `satrh` precargado:
 
-![Servicio MQTT Broker activo en la Plataforma-IoT](images/02-mqtt-broker-service.png)
+<img width="1194" height="717" alt="02-mqtt-broker-service" src="https://github.com/user-attachments/assets/04403ca0-e037-43e8-87de-47b5393d1f2f" />
+
 
 **Direccionamiento IP estático de la Plataforma-IoT** (`200.10.10.2`, máscara `255.255.255.0`, gateway `200.10.10.1`):
 
-![Configuración IP de la Plataforma-IoT](images/03-plataforma-ip-config.png)
+<img width="1205" height="548" alt="03-plataforma-ip-config" src="https://github.com/user-attachments/assets/9651c74f-1ce7-455a-a53f-efa4f1ec849e" />
+
 
 **Nodo publicando telemetría y estado:** el `Nodo-Zipaquira-01` corriendo su script `main.py`, con la consola mostrando publicaciones reales como `Published message '558' to topic 'sabanacentro/nodo-zipaquira-01/telemetria/temperatura'` y `Published message 'CRITICO' to topic 'sabanacentro/nodo-zipaquira-01/estado'`:
 
-![Nodo Zipaquirá publicando por MQTT](images/05-nodo-zipaquira-publicando.png)
+<img width="1201" height="672" alt="05-nodo-zipaquira-publicando" src="https://github.com/user-attachments/assets/936209b4-23d2-4a41-b7ad-b286edccd594" />
+
 
 **Prueba de conectividad IP (ping):** desde `Nodo-Cogua-02` hacia la `Plataforma-IoT` (`200.10.10.2`), con 4/4 paquetes recibidos y un RTT promedio de 11 ms:
 
-![Ping exitoso de Nodo-Cogua-02 a la Plataforma-IoT](images/06-ping-cogua-a-plataforma.png)
+<img width="754" height="380" alt="06-ping-cogua-a-plataforma" src="https://github.com/user-attachments/assets/eb40965b-7256-42d8-aefb-cd5d10fa70bd" />
+
 
 **Tablero recibiendo las actualizaciones de los 3 nodos:** el script suscriptor del `Tablero-PC` mostrando en consola los mensajes recibidos de los 3 nodos en tiempo real, incluyendo el cambio de estado:
 
@@ -216,7 +220,8 @@ Cada nodo tiene 3 sensores conectados a sus puertos digitales: un **potenciómet
 >>> nodo-zipaquira-01 | sabanacentro/nodo-zipaquira-01/estado = CRITICO
 ```
 
-![Consola del suscriptor en el Tablero-PC](images/07-tablero-suscriptor-consola.png)
+<img width="1202" height="667" alt="07-tablero-suscriptor-consola" src="https://github.com/user-attachments/assets/fc505ef3-9cb8-4967-a29c-8102c5dee151" />
+
 
 Esta captura es la **evidencia central de la validación**: confirma que los 3 nodos, cada uno con su propio estado (`NORMAL`, `CRITICO`, `PRECAUCION`), llegan correctamente y de forma diferenciada hasta un único punto de observación (el tablero), que es exactamente el objetivo de la red distribuida.
 
@@ -242,11 +247,13 @@ Esta tabla documenta, en orden cronológico, los problemas **reales** que el equ
 
 **Captura del error del broker (reto #8/#10)**, mostrando el script `mqttbroker.py` y el mensaje `ExternalError: IPC Call ERROR: object does not exist or already deleted on line 236`:
 
-![Error del broker durante las pruebas](images/04-broker-script-error.png)
+<img width="1197" height="669" alt="04-broker-script-error" src="https://github.com/user-attachments/assets/7ea99865-2d2f-46fe-9e92-bd85d25b2149" />
+
 
 **Interfaz gráfica de MQTT Client** del `Tablero-PC` que motivó reemplazarla por un script propio (reto #6):
 
-![App gráfica MQTT Client, reemplazada por script propio](images/08-mqtt-client-app-tablero.png)
+<img width="1201" height="677" alt="08-mqtt-client-app-tablero" src="https://github.com/user-attachments/assets/86cc1ce1-5542-41eb-addd-1c9fd3b6ceea" />
+
 
 ### 2.4 Diferencias entre el diseño inicial y lo finalmente validado
 
