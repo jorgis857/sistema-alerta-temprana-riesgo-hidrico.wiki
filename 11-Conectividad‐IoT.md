@@ -4,7 +4,7 @@
 
 **Curso:** Internet de las Cosas — 2026-2 — Universidad de La Sabana
 
-**Equipo:** Mateo Ramírez Cabrera · Antonio Benítez Rueda · Jorge Andrés Rodríguez Huertas
+Equipo:** Mateo Ramírez Cabrera · Antonio Benítez Rueda · Jorge Andrés Rodríguez Huertas
 
 **Proyecto base: Sistema de Alerta Temprana de Riesgo Hídrico
 
