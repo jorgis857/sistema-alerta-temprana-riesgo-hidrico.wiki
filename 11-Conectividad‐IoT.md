@@ -286,7 +286,6 @@ Es importante documentar honestamente qué cambió entre el diseño conceptual (
 
 [6] Z. Shelby, K. Hartke y C. Bormann, "The Constrained Application Protocol (CoAP)," RFC 7252, IETF, jun. 2014. [En línea]. Disponible: https://datatracker.ietf.org/doc/html/rfc7252
 
-[7] Este mismo repositorio: Wiki técnica del Challenge #1 — Sistema de Alerta Temprana de Riesgo Hídrico (ver `wiki/00-Home.md` del proyecto base), de donde se hereda el diseño de sensores y la lógica de fusión de cada nodo.
 
 ---
 [⬅ Volver al índice](00-Home.md)
