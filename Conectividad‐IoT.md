@@ -1,8 +1,8 @@
 # Conectividad en IoT — Red distribuida de monitoreo hídrico (Actividad de refuerzo #2.3)
 
 **Curso:** Internet de las Cosas — 2026-2 — Universidad de La Sabana
-**Equipo 1:** Mateo Ramírez Cabrera · Antonio Benítez Rueda · Jorge Andrés Rodríguez Huertas
-**Proyecto base:** extensión del Challenge #1 — Sistema de Alerta Temprana de Riesgo Hídrico (SATRH)
+**Equipo:** Mateo Ramírez Cabrera · Antonio Benítez Rueda · Jorge Andrés Rodríguez Huertas
+**Proyecto base: Sistema de Alerta Temprana de Riesgo Hídrico
 
 > Esta actividad extiende el prototipo del Challenge #1 (un único nodo ESP32 con alerta local, sin redes de comunicación) hacia una **red distribuida de múltiples nodos de monitoreo hídrico (WSN)** repartidos en distintos puntos críticos de la región Sabana Centro, que ahora sí se comunican mediante **MQTT**, un **gateway** y una **plataforma IoT en la nube**. La restricción "sin redes de comunicación" del Challenge no aplica aquí: el objetivo de este taller es precisamente diseñar y validar esa conectividad de extremo a extremo. El diseño se validó completamente en **Cisco Packet Tracer**.
 
