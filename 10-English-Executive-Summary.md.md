@@ -1,4 +1,4 @@
-[⬅ Back to index](00-Home.md)
+[⬅ Back to home](00-Home.md)
 
 # 10. Executive Summary (English)
 
