@@ -164,10 +164,12 @@ Se mantuvieron los mismos roles principales.
 
 ### Jorge Andrés Rodríguez Huertas — Pruebas, documentación y video
 
-- Diseño y ejecución del banco de pruebas del Challenge #2 ⟨confirmar⟩.
-- Actualización de la Wiki ⟨confirmar⟩.
-- Guion, grabación y edición del video ⟨confirmar⟩.
-- ⟨completar⟩
+- Diseño y ejecución del banco de pruebas del Challenge #2 .
+- Actualización de la Wiki.
+- Guion, grabación y edición del video.
+- Verificación matemática independiente de las cifras del tablero (VPD, nivel, riesgo hídrico y energía diaria equivalente) frente a las fórmulas documentadas.
+- Comparación de presión, temperatura y humedad del BME280 con instrumentos de referencia y registro de los errores obtenidos.
+- Gestión del repositorio y de la Wiki del Challenge #2 y coordinación de la entrega.
 
 ### Acta de reunión del Challenge #2
 
