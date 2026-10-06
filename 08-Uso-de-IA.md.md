@@ -34,11 +34,6 @@ Sobre esa base ya construida por el equipo, se usó Claude para:
 ### Herramientas consultadas
 
 - **Claude (Anthropic), en Claude Code** — modelo Claude Opus — como asistente de programación del firmware v6/v7 y de la actualización de esta Wiki.
-- ⟨completar: otras herramientas o conversaciones usadas, por ejemplo para las hojas de referencias del modelo de evaporación y de pesos y umbrales, o para la intro animada del video⟩.
-
-### Enlace o transcripción
-
-⟨completar: enlace a las conversaciones, o adjuntar la transcripción exportada de la sesión de Claude Code (la aplicación permite exportarla)⟩.
 
 ### Para qué se usó
 
