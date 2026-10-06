@@ -6,13 +6,13 @@ Esta sección documenta cómo se atendieron en el Challenge #2 las deficiencias 
 
 ## 12.1 Retroalimentación del docente
 
-La observación principal fue:
+Las observaciones principales fueron:
 
 > "Falta justificar con una fuente externa los pesos (50/30/20) y los umbrales (15/40 % de nivel, 35/70 de riesgo, 60/85 de evaporación, 33/68 de tasa)… ningún valor se ancla a literatura o normativa."
 
-También se pidieron más referencias de los últimos 5 años y los datasheets de los componentes.
+> "Falta justificar el modelo de evaporación potencial. El modelo actual está mal"
 
-⟨completar: otras observaciones recibidas en la sustentación o en la calificación del Challenge #1⟩
+También se pidieron más referencias de los últimos 5 años y los datasheets de los componentes.
 
 | Elemento | Challenge #1 | Challenge #2 | Dónde |
 |---|---|---|---|
@@ -44,9 +44,9 @@ También se pidieron más referencias de los últimos 5 años y los datasheets d
 
 Para no presentar como resuelto lo que no lo está:
 
-- **Consumo y autonomía:** el Challenge #1 lo dejó pendiente y en el Challenge #2 sigue sin cerrarse; además el Wi-Fi sin ahorro de energía aumenta el consumo ⟨actualizar si se midió⟩.
+- **Consumo y autonomía:** el Challenge #1 lo dejó pendiente y en el Challenge #2 sigue sin cerrarse; además el Wi-Fi sin ahorro de energía aumenta el consumo.
 - **Umbrales de evaporación con datos locales:** el método está citado, pero no se aplicó con datos del IDEAM.
-- **Calibración de la irradiancia con un instrumento de referencia** ⟨actualizar si se hizo⟩.
+- **Calibración de la irradiancia con un instrumento de referencia.**
 - **Validación en un embalse real** y pruebas prolongadas.
 
 ---
