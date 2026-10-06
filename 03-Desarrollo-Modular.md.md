@@ -878,7 +878,7 @@ El HC-SR04 va dentro de un tubo de **PVC sanitario de 3"** (diámetro exterior �
 | 5 V | `VIN` | HC-SR04, buzzer, LEDs, LCD |
 | 3.3 V | Pin `3V3` del ESP32 | BME280, INA219 |
 
-⟨completar: tipo de pilas usado finalmente y, si son alcalinas (≈ 6 a 6.4 V nuevas), los 2 diodos 1N4007 en serie y la tensión medida en la fila de 5 V⟩. Para programar por USB, el interruptor va en OFF.
+Usamos un portapilas con 4 pilas AA recargables Duracell de 1.5V, junto con 2 diodos 1N4007 en serie para alimentar el prototipo sin necesidad de un cable de alimentación. Usamos los diodos para limitar el voltaje y que no fueran 6 V. Para programar por USB, el interruptor va en OFF.
 
 ### Mapa de pines (ESP32 DevKit de 38 pines)
 
