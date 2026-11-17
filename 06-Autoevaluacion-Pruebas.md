@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 6. Autoevaluación del protocolo de pruebas
 
@@ -199,4 +199,4 @@ En el Challenge #2 el protocolo se amplió a los bloques que exige el enunciado 
 
 ---
 
-[⬅ Anterior: Configuración experimental y resultados](05-Configuracion-Experimental-Resultados.md) · [⬆ Índice](00-Home.md) · [Siguiente: Conclusiones y trabajo futuro ➡](07-Conclusiones-Trabajo-Futuro.md)
+[⬅ Anterior: Configuración experimental y resultados](05-Configuracion-Experimental-Resultados) · [⬆ Índice](Home) · [Siguiente: Conclusiones y trabajo futuro ➡](07-Conclusiones-Trabajo-Futuro)

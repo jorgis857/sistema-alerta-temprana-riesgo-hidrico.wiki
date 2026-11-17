@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 2. Solución propuesta
 
@@ -288,7 +288,7 @@ TEMPERATURA · PRESIÓN ───────────→ Δ/(Δ+γ) ──�
 TEMPERATURA · HUMEDAD ───────────→ VPD de la ventana ────────────────────────── 30 % ───┘
 ```
 
-El resultado representa qué tan favorables son las condiciones ambientales para la evaporación. El detalle del modelo, sus constantes y sus referencias están en la [Sección 3.2.3](03-Desarrollo-Modular.md).
+El resultado representa qué tan favorables son las condiciones ambientales para la evaporación. El detalle del modelo, sus constantes y sus referencias están en la [Sección 3.2.3](03-Desarrollo-Modular).
 
 Es importante señalar que:
 
@@ -369,7 +369,7 @@ Riesgo =
 0.16 × Tendencia
 ```
 
-La mayor ponderación corresponde al nivel porque la **disponibilidad actual de agua constituye la variable principal del problema**. En el Challenge #2 los pesos pasaron de 50/30/20 a 54/30/16: son el vector de pesos del método AHP de Saaty aplicado a la comparación por pares de las tres señales (ver [Sección 3.2.5](03-Desarrollo-Modular.md)).
+La mayor ponderación corresponde al nivel porque la **disponibilidad actual de agua constituye la variable principal del problema**. En el Challenge #2 los pesos pasaron de 50/30/20 a 54/30/16: son el vector de pesos del método AHP de Saaty aplicado a la comparación por pares de las tres señales (ver [Sección 3.2.5](03-Desarrollo-Modular)).
 
 Las condiciones ambientales permiten anticipar escenarios favorables a una mayor pérdida de agua y la tendencia permite identificar reducciones aceleradas.
 
@@ -554,7 +554,7 @@ En el Challenge #2 el prototipo deja la maqueta de laboratorio y se integra como
 - **Alimentación** por un portapilas 4×AA con interruptor.
 - **Tablero de control** en la WLAN de la zona, que permite calibrar el equipo con la carcasa cerrada.
 
-El detalle está en las [Secciones 3.14 a 3.19](03-Desarrollo-Modular.md).
+El detalle está en las [Secciones 3.14 a 3.19](03-Desarrollo-Modular).
 
 ---
 
@@ -591,7 +591,7 @@ flowchart LR
     GW -- "HTTPS: alertas, dashboard" --> TG
 ```
 
-El ESP32 sigue siendo autónomo: mide, decide el estado y alarma sin depender de la red. Lo nuevo va **alrededor** de él. La comunicación MQTT corre en un hilo propio (ver [3.21](03-Desarrollo-Modular.md)), así que si se cae el broker o la WLAN, la alarma local no se entera.
+El ESP32 sigue siendo autónomo: mide, decide el estado y alarma sin depender de la red. Lo nuevo va **alrededor** de él. La comunicación MQTT corre en un hilo propio (ver [3.21](03-Desarrollo-Modular)), así que si se cae el broker o la WLAN, la alarma local no se entera.
 
 ### Restricciones de diseño nuevas
 
@@ -623,4 +623,4 @@ El ESP32 sigue siendo autónomo: mide, decide el estado y alarma sin depender de
 
 ---
 
-[⬅ Anterior: Resumen y motivación](01-Resumen-Motivacion.md) · [⬆ Índice](00-Home.md) · [Siguiente: Desarrollo modular ➡](03-Desarrollo-Modular.md)
+[⬅ Anterior: Resumen y motivación](01-Resumen-Motivacion) · [⬆ Índice](Home) · [Siguiente: Desarrollo modular ➡](03-Desarrollo-Modular)

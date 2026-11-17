@@ -1,4 +1,4 @@
-[⬅ Back to index](00-Home.md)
+[⬅ Back to index](Home)
 
 # 10. English Executive Summary
 
@@ -262,4 +262,4 @@ Measured results on the Raspberry Pi 5 (13 Nov 2026, four hours with the real pr
 
 ---
 
-[⬅ Previous: Team and roles](09-Equipo-Roles.md) · [⬆ Index](00-Home.md)
+[⬅ Previous: Team and roles](09-Equipo-Roles) · [⬆ Index](Home)

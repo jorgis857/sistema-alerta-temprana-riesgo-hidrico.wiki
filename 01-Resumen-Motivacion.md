@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 1. Resumen general, motivación, justificación y estructura de la documentación
 
@@ -41,17 +41,17 @@ Esta Wiki sigue la estructura solicitada en los enunciados de los Challenges #2 
 
 | Sección | Contenido |
 |---|---|
-| [2. Solución propuesta](02-Solucion-Propuesta.md) | Restricciones de diseño identificadas y arquitectura (diagrama de bloques hardware/software) |
-| [3. Desarrollo modular](03-Desarrollo-Modular.md) | Criterios de diseño, diagramas UML, esquemático de hardware, estándares de ingeniería aplicados |
-| [4. Modelo de negocio](04-Modelo-de-Negocio.md) | Business Model Canvas del sistema |
-| [5. Configuración experimental, resultados y análisis](05-Configuracion-Experimental-Resultados.md) | Casos de prueba, mediciones y su interpretación |
-| [6. Autoevaluación del protocolo de pruebas](06-Autoevaluacion-Pruebas.md) | Checklist de validación del propio protocolo |
-| [7. Conclusiones, retos, trabajo futuro y referencias](07-Conclusiones-Trabajo-Futuro.md) | Cierre del proyecto y bibliografía IEEE |
-| [8. Uso de Inteligencia Artificial](08-Uso-de-IA.md) | Declaración obligatoria de uso de IA generativa |
-| [9. Equipo de trabajo](09-Equipo-Roles.md) | Roles, actividades y contribuciones de cada integrante |
-| [10. Executive Summary](10-English-Executive-Summary.md) | Resumen del proyecto en inglés |
-| [11. Conectividad IoT](11-Conectividad-IoT.md) | Actividad de refuerzo #2.3: red distribuida de nodos con MQTT |
-| [12. Mejoras respecto al Challenge #1](12-Mejoras-Challenge-1.md) | Cómo se atendieron las deficiencias y la retroalimentación del Challenge #1 |
+| [2. Solución propuesta](02-Solucion-Propuesta) | Restricciones de diseño identificadas y arquitectura (diagrama de bloques hardware/software) |
+| [3. Desarrollo modular](03-Desarrollo-Modular) | Criterios de diseño, diagramas UML, esquemático de hardware, estándares de ingeniería aplicados |
+| [4. Modelo de negocio](04-Modelo-de-Negocio) | Business Model Canvas del sistema |
+| [5. Configuración experimental, resultados y análisis](05-Configuracion-Experimental-Resultados) | Casos de prueba, mediciones y su interpretación |
+| [6. Autoevaluación del protocolo de pruebas](06-Autoevaluacion-Pruebas) | Checklist de validación del propio protocolo |
+| [7. Conclusiones, retos, trabajo futuro y referencias](07-Conclusiones-Trabajo-Futuro) | Cierre del proyecto y bibliografía IEEE |
+| [8. Uso de Inteligencia Artificial](08-Uso-de-IA) | Declaración obligatoria de uso de IA generativa |
+| [9. Equipo de trabajo](09-Equipo-Roles) | Roles, actividades y contribuciones de cada integrante |
+| [10. Executive Summary](10-English-Executive-Summary) | Resumen del proyecto en inglés |
+| [11. Conectividad IoT](11-Conectividad-IoT) | Actividad de refuerzo #2.3: red distribuida de nodos con MQTT |
+| [12. Mejoras respecto al Challenge #1](12-Mejoras-Challenge-1) | Cómo se atendieron las deficiencias y la retroalimentación del Challenge #1 |
 
 ---
 
@@ -70,4 +70,4 @@ WREWS responde con tres capas:
 **Justificación.** Un tablero dentro de la WLAN solo sirve a quien está en el sitio. Durante una emergencia por El Niño, las decisiones (racionar, priorizar hospitales, comunicar) se toman en la alcaldía o en la gobernación. El gateway permite que la información salga del sitio **sin que la alarma local dependa de Internet**, y guarda una copia local de todo, de modo que una caída de la conexión no borra el histórico.
 
 ---
-[⬅ Volver al índice](00-Home.md) · [Siguiente: Solución propuesta ➡](02-Solucion-Propuesta.md)
+[⬅ Volver al índice](Home) · [Siguiente: Solución propuesta ➡](02-Solucion-Propuesta)

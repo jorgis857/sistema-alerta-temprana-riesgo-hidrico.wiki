@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 9. Equipo de trabajo: roles, actividades y contribuciones
 
@@ -243,4 +243,4 @@ Se mantuvieron los mismos roles principales.
 
 ---
 
-[⬅ Anterior: Uso de Inteligencia Artificial](08-Uso-de-IA.md) · [⬆ Índice](00-Home.md) · [Siguiente: Resumen ejecutivo en inglés ➡](10-English-Executive-Summary.md)
+[⬅ Anterior: Uso de Inteligencia Artificial](08-Uso-de-IA) · [⬆ Índice](Home) · [Siguiente: Resumen ejecutivo en inglés ➡](10-English-Executive-Summary)

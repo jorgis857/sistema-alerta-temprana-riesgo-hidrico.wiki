@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 8. Uso de Inteligencia Artificial
 
@@ -96,7 +96,7 @@ Todas las decisiones (la arquitectura, el uso de Claude como IA del sistema, con
 
 ### La IA como parte del sistema (Challenge #3)
 
-Además de usarse para desarrollar, en el Challenge #3 la IA es un **componente de WREWS**. El módulo de recomendación usa la API de **Claude** (`claude-opus-5-5`). La predicción (minutos hasta el 15 %) la calcula el gateway con una regresión propia; el modelo de lenguaje solo convierte esos números en una recomendación para las autoridades, sin calcular cifras por su cuenta, y se consulta únicamente cuando alguien la pide. Cada respuesta queda guardada en SQLite con el prompt exacto que se le envió, y si no hay Internet responde una tabla de reglas (ver [Sección 3.25](03-Desarrollo-Modular.md)).
+Además de usarse para desarrollar, en el Challenge #3 la IA es un **componente de WREWS**. El módulo de recomendación usa la API de **Claude** (`claude-opus-5-5`). La predicción (minutos hasta el 15 %) la calcula el gateway con una regresión propia; el modelo de lenguaje solo convierte esos números en una recomendación para las autoridades, sin calcular cifras por su cuenta, y se consulta únicamente cuando alguien la pide. Cada respuesta queda guardada en SQLite con el prompt exacto que se le envió, y si no hay Internet responde una tabla de reglas (ver [Sección 3.25](03-Desarrollo-Modular)).
 
 ### Fórmulas y modelo de procesamiento
 
@@ -230,7 +230,7 @@ Esto fue especialmente importante en temas como:
 
 ### Pruebas del Challenge #3
 
-En el Challenge #3, el firmware se compiló antes de cargarlo y el gateway se validó en tres pasos: pruebas automáticas, pruebas de extremo a extremo con un simulador del ESP32 y pruebas con el prototipo real, la cuenta real de Ubidots y la API real de Claude (ver [Sección 5.8](05-Configuracion-Experimental-Resultados.md)). Datos como el certificado TLS de Ubidots o los modelos disponibles en las APIs de IA se comprobaron contra la documentación oficial y no se tomaron como ciertos solo porque la IA los dijo.
+En el Challenge #3, el firmware se compiló antes de cargarlo y el gateway se validó en tres pasos: pruebas automáticas, pruebas de extremo a extremo con un simulador del ESP32 y pruebas con el prototipo real, la cuenta real de Ubidots y la API real de Claude (ver [Sección 5.8](05-Configuracion-Experimental-Resultados)). Datos como el certificado TLS de Ubidots o los modelos disponibles en las APIs de IA se comprobaron contra la documentación oficial y no se tomaron como ciertos solo porque la IA los dijo.
 
 ## 8.4 Criterio de uso de Inteligencia Artificial
 
@@ -262,4 +262,4 @@ Todo el contenido fue revisado por el equipo. Los datos medidos (calibraciones, 
 
 ---
 
-[⬅ Anterior: Conclusiones y trabajo futuro](07-Conclusiones-Trabajo-Futuro.md) · [⬆ Índice](00-Home.md) · [Siguiente: Equipo de trabajo ➡](09-Equipo-Roles.md)
+[⬅ Anterior: Conclusiones y trabajo futuro](07-Conclusiones-Trabajo-Futuro) · [⬆ Índice](Home) · [Siguiente: Equipo de trabajo ➡](09-Equipo-Roles)

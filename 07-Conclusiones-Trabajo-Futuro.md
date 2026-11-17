@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 7. Conclusiones, retos, trabajo futuro y referencias
 
@@ -417,4 +417,4 @@ Formato IEEE. [1]–[4] se tomaron textualmente del enunciado oficial. [5]–[31
 
 ---
 
-[⬅ Anterior: Autoevaluación del protocolo de pruebas](06-Autoevaluacion-Pruebas.md) · [⬆ Índice](00-Home.md) · [Siguiente: Uso de Inteligencia Artificial ➡](08-Uso-de-IA.md)
+[⬅ Anterior: Autoevaluación del protocolo de pruebas](06-Autoevaluacion-Pruebas) · [⬆ Índice](Home) · [Siguiente: Uso de Inteligencia Artificial ➡](08-Uso-de-IA)

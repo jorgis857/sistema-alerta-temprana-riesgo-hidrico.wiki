@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 3. Desarrollo teórico modular
 
@@ -112,7 +112,7 @@ Con los promedios de una ventana móvil de mediciones (T media, Tmax, Tmin, HR m
 El modelo es válido a escala diaria [5], [6]. La energía de radiación y los promedios de T, HR y P se acumulan en una ventana móvil de 24 *buckets* (no se guarda cada muestra: 24 h a 1 Hz serían 86 400 muestras).
 
 - **Modo campo:** ventana de 24 h reales. `Rs_día = energía acumulada · 86 400 / tiempo cubierto`.
-- **Modo demo:** ventana corta (120 s por defecto) cuyo promedio de luz se toma como **el mediodía de un día con esa nubosidad**, mediante el índice de claridad: `Rs_día = min(G / G_pico, 1) · Rso`, con `G_pico = π · Rso / (2 · 12 h) ≈ 1049 W/m²`, la irradiancia de un mediodía despejado del sitio para un día senoidal de 12 h. Una primera versión extrapolaba la ventana corta a 24 h iguales; con sol real (831 W/m²) eso daba 72 MJ/m² "por día", 2.5 veces el máximo físico, y el índice se saturaba siempre (ver [Sección 7.2](07-Conclusiones-Trabajo-Futuro.md)).
+- **Modo demo:** ventana corta (120 s por defecto) cuyo promedio de luz se toma como **el mediodía de un día con esa nubosidad**, mediante el índice de claridad: `Rs_día = min(G / G_pico, 1) · Rso`, con `G_pico = π · Rso / (2 · 12 h) ≈ 1049 W/m²`, la irradiancia de un mediodía despejado del sitio para un día senoidal de 12 h. Una primera versión extrapolaba la ventana corta a 24 h iguales; con sol real (831 W/m²) eso daba 72 MJ/m² "por día", 2.5 veces el máximo físico, y el índice se saturaba siempre (ver [Sección 7.2](07-Conclusiones-Trabajo-Futuro)).
 - Mientras la ventana esté cubierta en menos del 50 %, el estado de la evaporación es `CALCULANDO`: el índice vale 0 y no dispara reglas. En el tablero se muestra como "estimación en curso".
 
 #### Índice evaporativo (0–100)
@@ -568,7 +568,7 @@ Debido a la limitación de 16 caracteres por 2 filas, la interfaz prioriza la in
 
 El procesamiento de todas las variables continúa realizándose internamente en el ESP32 aunque no todas se muestren simultáneamente.
 
-En el firmware v7 la LCD rota entre siete páginas cada 2.5 s; la séptima muestra el estado del Wi-Fi y la **IP del tablero**, que es como el usuario sabe a qué dirección entrar (el detalle de las páginas está en la [Sección 2.14](02-Solucion-Propuesta.md)).
+En el firmware v7 la LCD rota entre siete páginas cada 2.5 s; la séptima muestra el estado del Wi-Fi y la **IP del tablero**, que es como el usuario sabe a qué dirección entrar (el detalle de las páginas está en la [Sección 2.14](02-Solucion-Propuesta)).
 
 ---
 
@@ -918,7 +918,7 @@ Otros mecanismos del v8:
 - **Última voluntad (LWT):** al conectarse, el ESP32 le deja al broker el mensaje `offline` retenido en `wrews/<id>/disponibilidad`. Si se apaga o pierde la red, el broker lo publica por él; con *keepalive* de 15 s, el gateway se entera en ~22 s como máximo.
 - **Eventos sin pérdida:** si el broker estuvo caído, al reconectar se publican los eventos que sigan en el registro circular (los 24 últimos). El gateway los guarda con su `id` y el identificador de arranque (`boot`) y descarta los repetidos.
 - **Gateway por nombre:** `MQTT_HOST` puede ser una IP o un nombre `.local`. Con un nombre, `loop()` lo resuelve por mDNS y lo vuelve a buscar si la conexión falla, así el ESP32 sigue al gateway aunque el hotspot le cambie la IP. La búsqueda va en `loop()` porque es el hilo que reinicia el mDNS al volver el Wi-Fi.
-- **Filtro de plausibilidad del BME280:** una lectura fuera de rango físico (temperatura fuera de −10 a 60 °C, humedad fuera de 0 a 100 %, presión fuera de 500 a 1100 hPa) se descarta y se conservan los últimos valores válidos; no entra a la ventana de evaporación. Cinco lecturas imposibles seguidas llevan a **FALLO** ("BME280 con lecturas imposibles"). Ver el incidente en [5.8](05-Configuracion-Experimental-Resultados.md).
+- **Filtro de plausibilidad del BME280:** una lectura fuera de rango físico (temperatura fuera de −10 a 60 °C, humedad fuera de 0 a 100 %, presión fuera de 500 a 1100 hPa) se descarta y se conservan los últimos valores válidos; no entra a la ventana de evaporación. Cinco lecturas imposibles seguidas llevan a **FALLO** ("BME280 con lecturas imposibles"). Ver el incidente en [5.8](05-Configuracion-Experimental-Resultados).
 
 ## 3.22 Gateway: arquitectura del servicio (Challenge #3)
 
@@ -1030,7 +1030,7 @@ Complementa al tablero global. El gateway atiende un bot de Telegram [37] (`@WRE
 | Telegram | Clave de registro + aprobación del administrador |
 | Secretos | Claves solo en `secrets.h` (ESP32) y `/etc/wrews/gateway.env` (permisos 640): ninguno se sube al repositorio |
 
-**Limitación declarada:** el tramo ESP32 ↔ Mosquitto va por MQTT sin TLS dentro de la WLAN, protegido por el cifrado WPA2 de la red. Ver trabajo futuro en [7.3](07-Conclusiones-Trabajo-Futuro.md).
+**Limitación declarada:** el tramo ESP32 ↔ Mosquitto va por MQTT sin TLS dentro de la WLAN, protegido por el cifrado WPA2 de la red. Ver trabajo futuro en [7.3](07-Conclusiones-Trabajo-Futuro).
 
 ## 3.28 Diagramas UML del Challenge #3
 
@@ -1126,4 +1126,4 @@ flowchart TB
 
 ---
 
-[⬅ Anterior: Solución propuesta](02-Solucion-Propuesta.md) · [⬆ Índice](00-Home.md) · [Siguiente: Modelo de negocio ➡](04-Modelo-de-Negocio.md)
+[⬅ Anterior: Solución propuesta](02-Solucion-Propuesta) · [⬆ Índice](Home) · [Siguiente: Modelo de negocio ➡](04-Modelo-de-Negocio)

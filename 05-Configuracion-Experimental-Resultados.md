@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 5. Configuración experimental, resultados y análisis
 
@@ -416,4 +416,4 @@ A partir de esta medición, el modelo pasó a consultarse **solo a pedido**: en 
 
 ---
 
-[⬅ Anterior: Modelo de negocio](04-Modelo-de-Negocio.md) · [⬆ Índice](00-Home.md) · [Siguiente: Autoevaluación del protocolo de pruebas ➡](06-Autoevaluacion-Pruebas.md)
+[⬅ Anterior: Modelo de negocio](04-Modelo-de-Negocio) · [⬆ Índice](Home) · [Siguiente: Autoevaluación del protocolo de pruebas ➡](06-Autoevaluacion-Pruebas)

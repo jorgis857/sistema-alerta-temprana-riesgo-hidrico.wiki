@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # 4. Modelo de negocio
 
@@ -62,4 +62,4 @@ El Challenge #3 agrega un **gateway** por zona y una capa en la nube, lo que cam
 **Nuevas fuentes de ingreso posibles.** Suscripción anual por zona que incluye el gateway, el tablero global y el canal de alertas por Telegram para las autoridades. Reportes mensuales para la alcaldía o la empresa de acueducto, generados a partir del histórico del gateway (consumo, tendencia del nivel y eventos). Un servicio de instalación y mantenimiento de los nodos y del gateway, cobrado por visita.
 
 ---
-[⬅ Anterior: Desarrollo modular](03-Desarrollo-Modular.md) · [⬆ Índice](00-Home.md) · [Siguiente: Configuración experimental y resultados ➡](05-Configuracion-Experimental-Resultados.md)
+[⬅ Anterior: Desarrollo modular](03-Desarrollo-Modular) · [⬆ Índice](Home) · [Siguiente: Configuración experimental y resultados ➡](05-Configuracion-Experimental-Resultados)

@@ -1,4 +1,4 @@
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
 
 # Conectividad en IoT — Red distribuida de monitoreo hídrico (Actividad de refuerzo #2.3)
 
@@ -290,4 +290,4 @@ Es importante documentar honestamente qué cambió entre el diseño conceptual (
 
 
 ---
-[⬅ Volver al índice](00-Home.md)
+[⬅ Volver al índice](Home)
