@@ -176,4 +176,27 @@ En el Challenge #2 el protocolo se amplió a los bloques que exige el enunciado 
 
 ---
 
+## 6.6 Autoevaluación del protocolo del Challenge #3
+
+| Criterio del enunciado | ¿Se cumple? | Evidencia / observación |
+|---|---|---|
+| Medición y transmisión en hilos independientes del principal | ✅ Sí | `tareaMedicion` y `tareaMqtt` (sección 3.21); con el broker caído la alarma local siguió igual (prueba 9) |
+| Datos almacenados en una base local antes de la nube (SQLite) | ✅ Sí | El gateway guarda cada mensaje antes de procesarlo; la nube sale de `cola_nube` (pruebas 1 y 2) |
+| Procesamiento local en el gateway | ✅ Sí | Validación por variable, anomalías con z robusto, ventanas de 60 s, vigilancia del enlace. Detectó en real las 59 lecturas imposibles del BME280 |
+| MQTT dispositivo ↔ gateway y gateway ↔ nube | ✅ Sí | Mosquitto local y Ubidots por MQTT con TLS |
+| Tablero global con valor actual, histórico y alertas | ✅ Sí | Tablero de Ubidots con medidor, gráficas, estado, tabla de la IA y switch |
+| Notificaciones ante eventualidades | ✅ Sí | Eventos de Ubidots (SMS hasta agotar el cupo, correo) y avisos por Telegram |
+| Desactivar la alarma física desde la nube | ✅ Sí | Switch de Ubidots → `ok: 1` (prueba 4) |
+| Acceso restringido a usuarios autorizados | ✅ Sí | Broker con usuario, clave y ACL; Ubidots privado; bot con clave y aprobación |
+| Módulo de IA (predicción, anomalías o recomendación) | ✅ Sí | Regresión propia (minutos hasta el 15 %), anomalías en el gateway y recomendación con Claude, con respaldo por reglas |
+| Caída de Internet: datos guardados y enviados después | ✅ Sí | En la Pi: corte de 8 min de la red y corte de Internet; 10 mensajes guardados en SQLite y subidos con su hora al volver, cola en 0 (prueba 7) |
+| Latencia de extremo a extremo medida | ✅ Sí | Gateway → Ubidots: mediana 0,8 s; cambio de estado → Telegram: unos 2 s; ESP32 caído detectado en 20,5–21 s; silenciar: 15–56 ms (pruebas 4, 8 y 10) |
+| Funcionamiento en la Raspberry Pi | ✅ Sí | 13/11/2026: Raspberry Pi 5 instalada con un solo script en unos 10 min; 4 horas de operación con el prototipo real (1477 mediciones) |
+
+**Fortalezas.** Las pruebas se hicieron primero con un simulador, luego con el prototipo real y un PC como gateway, y por último en la Pi, para que cada falla tuviera una sola causa posible. Las pruebas automáticas del gateway (22) cubren los casos difíciles de reproducir a mano, como un switch viejo de Ubidots o una clave errada en el bot. Las pruebas reales encontraron tres fallas que la simulación no mostraba (sección 5.8) y quedaron corregidas.
+
+**Limitaciones.** No hubo prueba de larga duración (horas o días) del gateway. La latencia se midió con las marcas de tiempo del gateway y no con un cronómetro externo, así que no incluye el tramo ESP32 → gateway dentro de la misma WLAN. La orden de silenciar desde la consola de la Pi no se alcanzó a ejecutar. Si el gateway se apaga, los mensajes de ese intervalo no se recuperan: Mosquitto no los guarda para el gateway (ver 7.3).
+
+---
+
 [⬅ Anterior: Configuración experimental y resultados](05-Configuracion-Experimental-Resultados.md) · [⬆ Índice](00-Home.md) · [Siguiente: Conclusiones y trabajo futuro ➡](07-Conclusiones-Trabajo-Futuro.md)

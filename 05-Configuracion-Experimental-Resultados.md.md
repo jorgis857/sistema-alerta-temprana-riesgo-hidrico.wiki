@@ -356,10 +356,63 @@ Falsos positivos observados: 1 (técnicamente medio). Falsos negativos observado
 | Recarga y apertura desde otro dispositivo tras la caída | Recargar, abrir desde un segundo celular o PC | ✅ tras la corrección |
 | Acceso con clave incorrecta | 5 intentos | Bloqueo de 30 s |
 | Acceso desde fuera de la WLAN | Celular con datos móviles | No se puede acceder al tablero |
-| Valores fuera de rango | Distancia mayor que "vacío" o menor que "lleno" | El nivel se limita a 0 % o 100 % ⟨confirmar⟩ |
+| Valores fuera de rango | Distancia mayor que "vacío" o menor que "lleno" | El nivel se limita a 0 % o 100 % (`constrain` en `distanciaANivel`) |
 | Sensor de nivel o BME280 ausente | Desconectar | Lecturas arrojadas muy incorrectas (Ej. T° > 150 °C) |
 | Calibración inválida | Guardar "vacío" menor que "lleno" + 2 cm | El equipo la rechaza con el motivo en rojo y no cambia nada |
 | Persistencia de la calibración | Apagar y encender | Queda guardado siempre |
+
+---
+
+## 5.8 Validación del Challenge #3
+
+### Configuración experimental
+
+| Etapa | Gateway | Red | Fecha |
+|---|---|---|---|
+| **1. Simulación** | Gateway real + Mosquitto con ACL + un segundo Mosquitto haciendo de Ubidots + simulador del ESP32 (`gateway/simulador_esp32.py`) | Local (un computador) | 12/11/2026 |
+| **2. Prototipo real, gateway en un PC** | Un computador portátil hace de Raspberry Pi (mismo software: Mosquitto con usuarios y ACL, gateway, SQLite) | Wi-Fi de la casa | 12/11/2026 |
+| **3. Prototipo real, gateway en la Raspberry Pi** | Raspberry Pi 5 prestada por la universidad, con Raspberry Pi OS Lite de 64 bits (Debian 13) en la microSD del equipo, instalada con `instalar.sh` | Hotspot de un iPhone (2.4 GHz, WPA2) | 13/11/2026, de 9:44 a 13:41 |
+
+Además, el gateway tiene **22 pruebas automáticas** (`pytest`) que cubren la validación, las ventanas, la regresión, el respaldo de la IA, la cola hacia la nube, el filtro del switch de Ubidots y el control de acceso del bot. Todas pasan. El firmware v8 compila sin advertencias con el core esp32 3.3.12 (90 % de la flash, 24 % de la RAM).
+
+> Los resultados de la etapa 3 salen de la base de datos SQLite y del registro (`journalctl`) que se copiaron de la Pi al terminar las pruebas: 1477 mediciones, 114 cambios de estado, 228 eventos, 2 comandos, 63 recomendaciones de la IA y 423 envíos a Ubidots. Las horas son las de la Pi.
+
+### Resultados de las pruebas de extremo a extremo
+
+| # | Prueba | Criterio de aceptación | Resultado (etapa 2, 12/11/2026) | Resultado en la Pi (etapa 3) |
+|---|---|---|---|---|
+| 1 | Datos llegan a SQLite | Una medición cada 5 s | ✅ Cada 5 s; ~720 por hora | ✅ Mediana de **12 mediciones por minuto** (una cada 5 s). 1477 mediciones de 9:47 a 13:41; los huecos corresponden a las pruebas de desconexión. 38 muestras se marcaron como anomalía: saltos de nivel al mover el cartón a mano, aceptados al repetirse |
+| 2 | Se guarda antes de reenviar | Todo lo que llega a Ubidots está antes en `cola_nube` | ✅ Cola en 0 con Internet; 155 envíos sin pendientes | ✅ 423 mensajes pasaron por `cola_nube`; al final, **0 pendientes** |
+| 3 | Escalada PRECAUCIÓN → CRÍTICO | Alarma local, tableros y aviso al celular | ✅ Alarma local, tablero local, Ubidots, aviso por Telegram | ✅ Por ejemplo, 12:47:19 PRECAUCIÓN y 12:47:21 CRÍTICO: LEDs y buzzer, tablero local, Ubidots y aviso por Telegram a los suscriptores aprobados (ver prueba 10) |
+| 4 | Silenciar desde Ubidots | El buzzer calla; el switch vuelve a 0 | ✅ 13:36:10: orden de Ubidots → respuesta del ESP32 `ok: 1` en **60 ms** desde el gateway; switch de vuelta en 0 en el mismo segundo | ✅ 11:36:16 y 11:46:10, en CRÍTICO: `ok: 1` en **56 ms** y **15 ms**; el buzzer calló y los LEDs siguieron |
+| 5 | Silenciar desde la Pi | Respuesta del ESP32 | No se ejecutó | ⏳ No se alcanzó a ejecutar; queda para la sustentación (`python -m wrews_gw.comando silenciar`). La misma orden sí se probó desde Ubidots (prueba 4) |
+| 6 | Recomendación de la IA | Respuesta en el tablero local, en Ubidots y en SQLite | ✅ Claude respondió en 2 a 10 s (típico 8 s); se guardó con su prompt | ✅ 7 consultas a Claude (`claude-opus-5-5`) con `/recomendacion`: de **6,9 a 11,5 s**, cada una guardada con su prompt. Otras 56 recomendaciones salieron de la tabla de reglas: las automáticas y las de los cortes de Internet |
+| 7 | Caída de Internet | La alarma local sigue; los datos se envían al volver con su hora | ✅ parcial: corte corto; el aviso de Telegram retenido salió al volver (15:08:56 → 15:09:11) y Ubidots se reconectó en 3 s con la cola en 0. En simulación: cola de 5 mensajes vaciada al volver | ✅ Dos cortes. **12:18–12:26 (8 min):** se cayó la red del hotspot; la Pi guardó 10 mensajes en `cola_nube` y los subió en 5 s al volver (12:26:12–12:26:17), con su hora original. **13:26–13:28:** sin Internet en la Pi; Telegram reintentó cada 15 s, los avisos salieron al volver (13:28:05) y la cola quedó en 0. La alarma local no se afectó |
+| 8 | ESP32 apagado | FALLO en ≤ 25 s | ✅ Detectado a los **20 s** (14:29:28); FALLO con `origen: gateway` en Ubidots; volvió a NORMAL al reconectar | ✅ Cuatro desconexiones (13:19, 13:23, 13:26 y 13:28): detectadas a los **20,5 a 21,0 s** de la última medición, con aviso por Telegram. Al reconectar, el estado volvió al real |
+| 9 | Broker caído 1 min | La alarma local sigue; reconexión automática | ✅ 14:10:46–14:11:47: alarma local sin cambios; ESP32 y gateway reconectados solos en ~30 s (después se bajó el reintento del gateway a ≤ 5 s) | ✅ 13:37: con el broker detenido, el prototipo siguió alarmando; el gateway registró la última voluntad del ESP32 (`LWT`) a los 3 s. Al arrancar el broker, todo se reconectó solo (comprobado a las 13:39:30) |
+| 10 | Latencia ESP32 → Ubidots | Estado: pocos segundos; variables: ≤ 60 s | Estado: se envía al instante (la cola se revisa cada 1 s) | ✅ Medido con las marcas de tiempo de la Pi: del gateway a Ubidots, **mediana 0,8 s** y 90 % en menos de 1,5 s (405 envíos, contando hasta la confirmación de Ubidots). Del cambio de estado al aviso de Telegram, **unos 2 s**. Las variables medidas se promedian en ventanas de 60 s, a propósito |
+| 11 | Acceso restringido | Sin clave no hay acceso al broker, a Ubidots ni al bot | ✅ Broker: anónimo y clave errada rechazados (*not authorised*); el usuario `esp32` no puede publicar comandos. Bot: sin clave no hay solicitud; sin aprobación no hay alertas ni comandos | ✅ 13:36:12: publicar en el broker de la Pi sin usuario → `not authorised`. Bot: un usuario nuevo pidió acceso con la clave y quedó pendiente hasta que el administrador lo aprobó (13:21:28 → 13:21:35). Tablero de Ubidots abierto sin sesión (16/11, 21:51): redirige a la página de inicio de sesión |
+
+### Incidentes encontrados en las pruebas y cómo se resolvieron
+
+**1. Lecturas imposibles del BME280.** Durante la etapa 2, la temperatura saltó de 22 °C a **179,7 °C** y la presión llegó a valores negativos (−153 hPa). El gateway marcó como anomalía las 59 muestras afectadas y no las subió a Ubidots. Sin embargo, en el ESP32 esas lecturas entraron a la ventana de evaporación y produjeron una **PRECAUCIÓN falsa**: con T_max = 180 °C, el déficit de vapor de la ventana llegó a 45 kPa y el modelo calculó radiación neta positiva sin luz. Diagnóstico: un contacto intermitente en el bus I²C (SDA/SCL), que corrompe bytes que la compensación de Bosch convierte en valores absurdos. Después de reasentar el cableado, 2 de 319 lecturas siguieron siendo malas. Acciones:
+- se agregó al firmware el **filtro de plausibilidad** (sección 3.21);
+- el gateway pasó a descartar **solo la variable** fuera de rango y no la muestra completa, para no perder el nivel.
+
+**2. Cupo de SMS agotado.** Los eventos de Ubidots con SMS funcionaron, pero cada reinicio del ESP32 en las pruebas generó un FALLO y un "normal otra vez", y el plan gratuito pidió saldo. Las alertas al celular se pasaron a **Telegram** desde el gateway.
+
+**3. Cambio de IP del gateway.** Al reconectar la Wi-Fi, el computador que hacía de gateway cambió de IP y el ESP32 dejó de conectarse. Se cambió el firmware para buscar el gateway **por nombre** (mDNS), y después del cambio el ESP32 lo encontró solo.
+
+### Costo de la IA medido
+
+| Medida | Valor (12/11/2026) |
+|---|---|
+| Consultas a Claude | 31 (con la configuración automática del inicio de las pruebas) |
+| Tokens de entrada / salida | 21 978 / 23 690 (≈ 700 / 750 por consulta) |
+| Costo total aproximado | **USD 0,56** (≈ USD 0,02 por consulta) |
+| Latencia | 2 a 10 s, típico 8 s |
+
+A partir de esta medición, el modelo pasó a consultarse **solo a pedido**: en operación normal el costo es cero.
 
 ---
 

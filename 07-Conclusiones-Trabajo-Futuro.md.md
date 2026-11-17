@@ -120,6 +120,22 @@ El índice evaporativo pasó a ser la evaporación potencial de Priestley-Taylor
 
 El sol real saturaba el índice evaporativo en modo demo; la evaporación sola producía falsos positivos con el tubo lleno; el tablero no se recuperaba tras una caída de la WLAN; y el buzzer no reproducía el tono de crítico. Las cuatro se corrigieron gracias al banco de pruebas, lo que muestra el valor de validar sobre el equipo integrado y no solo sobre el modelo.
 
+### 11. (Challenge #3) El sistema funciona de punta a punta sin perder la autonomía local
+
+Los datos viajan del ESP32 al gateway y a la nube por MQTT, se guardan en SQLite antes de salir y vuelven en forma de órdenes (silenciar) y recomendaciones. La comunicación va en un hilo aparte: con el broker o Internet caídos, la alarma local siguió igual.
+
+### 12. (Challenge #3) El gateway aporta más que reenviar datos
+
+Filtró en tiempo real las lecturas imposibles del sensor, detectó el ESP32 apagado en 20 s y declaró el FALLO en su nombre, y conservó los datos durante los cortes de Internet.
+
+### 13. (Challenge #3) La IA es útil cuando se separan el cálculo y el lenguaje
+
+La predicción (regresión propia) da cifras verificables y gratuitas; el modelo de lenguaje solo las interpreta, a pedido. Así el costo es predecible (≈ USD 0,02 por consulta) y una alucinación no cambia los números que se reportan.
+
+### 14. (Challenge #3) Las restricciones del plan gratuito cambiaron el diseño
+
+El cupo de SMS de Ubidots se agotó en las pruebas, lo que llevó a un canal propio por Telegram, sin costo y con control de acceso.
+
 ---
 
 ## 7.2 Retos encontrados durante el desarrollo
@@ -187,6 +203,22 @@ Con el tubo lleno y un mediodía seco y soleado, el equipo pasaba a CRÍTICO sol
 
 El tono de crítico (2500 Hz) sonaba como clics. Un barrido de frecuencias mostró que el buzzer del prototipo no suena desde 2500 Hz, y que los clics venían de reconfigurar el PWM cada 10 ms. Se bajó el tono a 2000 Hz y el buzzer pasó a manejarse por ciclo útil, configurando la frecuencia solo cuando cambia el estado.
 
+### (Challenge #3) Lecturas corruptas del BME280
+
+Un contacto flojo en el bus I²C produjo lecturas de 180 °C y presiones negativas, que generaron una PRECAUCIÓN falsa por evaporación. Se resolvió revisando el cableado y agregando filtros de plausibilidad en el ESP32 y en el gateway (sección 5.8).
+
+### (Challenge #3) El gateway cambia de IP
+
+Con un hotspot, la IP del gateway puede cambiar al reconectarse. Se resolvió buscando el gateway por nombre (mDNS) desde el ESP32.
+
+### (Challenge #3) Cupo de notificaciones y costo de la IA
+
+Los reinicios durante las pruebas consumieron el cupo de SMS, y las recomendaciones automáticas, créditos de la API. Se pasó a Telegram y a consultar el modelo solo a pedido.
+
+### (Challenge #3) Un solo lector por bot de Telegram
+
+Telegram permite que un solo programa lea los mensajes de un bot. Mientras se probaba en un PC y luego en la Pi, había que tener apagado uno de los dos gateways.
+
 ---
 
 ## 7.3 Trabajo futuro
@@ -244,6 +276,22 @@ Servir el tablero por HTTPS, permitir cambiar las redes Wi-Fi sin reprogramar (p
 ### 10. (Challenge #2) Consumo y autonomía
 
 Medir el consumo por estado, estimar la autonomía con pilas y evaluar modos de bajo consumo compatibles con el tablero, por ejemplo despertar periódico con el radio apagado entre consultas.
+
+### 11. (Challenge #3) No perder datos con el gateway apagado
+
+Sesión persistente del gateway en Mosquitto (`clean_session = false`) con `queue_qos0_messages`, para que el broker guarde los mensajes mientras el servicio está detenido.
+
+### 12. (Challenge #3) Cifrar también el tramo local
+
+MQTT con TLS (puerto 8883) entre el ESP32 y Mosquitto, con certificado propio, para no depender solo del cifrado WPA2 de la WLAN.
+
+### 13. (Challenge #3) Alerta por inactividad en la nube
+
+Un evento de Ubidots que avise si el gateway deja de enviar datos (Internet o gateway caídos), porque en ese caso el estado se queda en su último valor.
+
+### 14. (Challenge #3) Varios nodos y modelo predictivo con más historia
+
+Desplegar varios ESP32 por gateway y entrenar la predicción con días de datos (estacionalidad, consumo) en vez de una regresión de 10 minutos.
 
 ---
 
@@ -344,6 +392,28 @@ Formato IEEE. [1]–[4] se tomaron textualmente del enunciado oficial. [5]–[31
 [30] R. Fielding, M. Nottingham y J. Reschke, "HTTP Semantics," RFC 9110, IETF, jun. 2022. [En línea]. Disponible: https://www.rfc-editor.org/rfc/rfc9110
 
 [31] Espressif Systems, "ESP-IDF Programming Guide — FreeRTOS (IDF)." [En línea]. Disponible: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html
+
+**Referencias del Challenge #3**
+
+[32] N. O'Leary, "PubSubClient: A client library for the Arduino Ethernet Shield that provides support for MQTT," GitHub. [En línea]. Disponible: https://github.com/knolleary/pubsubclient
+
+[33] Eclipse Foundation, "Eclipse Paho MQTT Python client," v2.x. [En línea]. Disponible: https://eclipse.dev/paho/
+
+[34] SQLite Consortium, "SQLite documentation: Write-Ahead Logging." [En línea]. Disponible: https://www.sqlite.org/wal.html
+
+[35] Ubidots, "MQTT API Reference." [En línea]. Disponible: https://docs.ubidots.com/reference/mqtt
+
+[36] Anthropic, "Claude API documentation: Messages." [En línea]. Disponible: https://docs.claude.com
+
+[37] Telegram, "Telegram Bot API." [En línea]. Disponible: https://core.telegram.org/bots/api
+
+[38] J. D. Hunter, "Matplotlib: A 2D graphics environment," *Computing in Science & Engineering*, vol. 9, no. 3, pp. 90–95, 2007.
+
+[39] OASIS, "MQTT Version 3.1.1," OASIS Standard, 2014 (ISO/IEC 20922:2016). [En línea]. Disponible: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html
+
+[40] Eclipse Foundation, "Eclipse Mosquitto: an open source MQTT broker — mosquitto.conf." [En línea]. Disponible: https://mosquitto.org/man/mosquitto-conf-5.html
+
+[41] Congreso de la República de Colombia, "Ley Estatutaria 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales," oct. 2012.
 
 ---
 

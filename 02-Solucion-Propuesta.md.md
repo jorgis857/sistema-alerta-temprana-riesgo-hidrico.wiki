@@ -558,4 +558,69 @@ El detalle está en las [Secciones 3.14 a 3.19](03-Desarrollo-Modular.md).
 
 ---
 
+## 2.18 Arquitectura del ecosistema IoT (Challenge #3)
+
+### Diagrama de bloques
+
+```mermaid
+flowchart LR
+    subgraph SITIO["Sitio: reservorio (WLAN de la zona / hotspot)"]
+        ESP["ESP32 · firmware v8<br/>medición · fusión · estado<br/>alarma local (LCD, LEDs, buzzer)"]
+        TL["Tablero local<br/>(servidor web del ESP32)"]
+        subgraph PI["Gateway · Raspberry Pi"]
+            MQ["Mosquitto<br/>usuario + clave + ACL"]
+            GW["Servicio wrews-gateway<br/>validación · ventanas · vigilancia"]
+            DB[("SQLite<br/>todo se guarda primero")]
+            IA["Módulo de IA<br/>regresión propia"]
+        end
+    end
+    subgraph NUBE["Internet"]
+        UB["Ubidots<br/>tablero global · eventos · switch"]
+        CL["Claude (Anthropic)<br/>recomendación a pedido"]
+        TG["Telegram<br/>bot con acceso aprobado"]
+    end
+    ESP -- "MQTT: telemetría, estado,<br/>eventos, LWT" --> MQ
+    MQ -- "MQTT: silenciar,<br/>recomendación" --> ESP
+    ESP --- TL
+    MQ <--> GW
+    GW --> DB
+    DB --> IA
+    GW -- "MQTT + TLS (8883)" --> UB
+    UB -- "switch silenciar" --> GW
+    IA -- "HTTPS" --> CL
+    GW -- "HTTPS: alertas, dashboard" --> TG
+```
+
+El ESP32 sigue siendo autónomo: mide, decide el estado y alarma sin depender de la red. Lo nuevo va **alrededor** de él. La comunicación MQTT corre en un hilo propio (ver [3.21](03-Desarrollo-Modular.md)), así que si se cae el broker o la WLAN, la alarma local no se entera.
+
+### Restricciones de diseño nuevas
+
+| Tipo | Restricción | Decisión |
+|---|---|---|
+| **Técnica** | El enunciado exige MQTT entre el dispositivo y el gateway, y entre el gateway y la nube | MQTT en los dos tramos: Mosquitto local y Ubidots por MQTT con TLS |
+| **Técnica** | Los datos deben guardarse antes de transmitirse | El gateway escribe cada mensaje en SQLite antes de procesarlo; lo que va a la nube pasa por una cola en la misma base (*store and forward*) |
+| **Técnica** | La comunicación en un hilo distinto al principal | Cuarto hilo de FreeRTOS (`tareaMqtt`), por debajo de la prioridad de la medición |
+| **Técnica** | El hotspot puede cambiar la IP de la Pi | El ESP32 busca el gateway por nombre en la red local (mDNS, `wrews-gw.local`) |
+| **Económica** | Plan gratuito de Ubidots (STEM): pocas variables por dispositivo y un cupo pequeño de SMS, que se agotó en las pruebas | 10 variables; datos promediados por minuto; alertas al celular por Telegram, que no tiene costo |
+| **Económica** | Créditos limitados en la API de la IA | La predicción es propia (sin costo); el modelo de lenguaje solo se consulta cuando una autoridad lo pide, máximo una vez por minuto (~USD 0,02 por consulta) |
+| **Regulatoria** | Protección de datos personales (Ley 1581 de 2012 [41]) | El sistema no guarda datos personales de la población; del bot solo se guarda el identificador del chat y el nombre de las autoridades que el administrador aprueba |
+| **Seguridad** | El acceso debe ser solo para usuarios autorizados | Broker sin anónimos y con permisos por usuario; Ubidots privado con TLS; Telegram con clave de registro y aprobación del administrador |
+| **Escalabilidad** | Varios reservorios en la región | Los tópicos llevan el identificador del equipo (`wrews/<id>/...`); un gateway puede atender varios ESP32 y la ACL ya usa comodines |
+| **Temporal** | Tres días entre el enunciado y la entrega | Se reutilizó todo el firmware del Challenge #2 y se probó primero con un computador haciendo de gateway |
+
+### Tópicos MQTT
+
+| Tópico | Sentido | Contenido |
+|---|---|---|
+| `wrews/wrews-01/telemetria` | ESP32 → gateway | JSON cada 5 s: nivel, tasa, riesgo, índice evaporativo, ET, temperatura, humedad, presión, VPD, irradiancia, estado, severidades y RSSI |
+| `wrews/wrews-01/estado` | ESP32 → gateway | JSON cuando cambia (retenido) |
+| `wrews/wrews-01/eventos` | ESP32 → gateway | Cada evento del registro (id, arranque, gravedad, texto) |
+| `wrews/wrews-01/disponibilidad` | ESP32 / broker | `online` / `offline` (última voluntad, LWT) |
+| `wrews/wrews-01/cmd` y `cmd/resp` | gateway ↔ ESP32 | Orden de silenciar (o `ping`) y su respuesta |
+| `wrews/wrews-01/ia/texto` | gateway → ESP32 | Recomendación para el tablero local (retenido) |
+| `/v1.6/devices/wrews-01` | gateway → Ubidots | Variables con su marca de tiempo |
+| `/v1.6/devices/wrews-01/silenciar` | Ubidots → gateway | Switch para desactivar la alarma física |
+
+---
+
 [⬅ Anterior: Resumen y motivación](01-Resumen-Motivacion.md) · [⬆ Índice](00-Home.md) · [Siguiente: Desarrollo modular ➡](03-Desarrollo-Modular.md)
