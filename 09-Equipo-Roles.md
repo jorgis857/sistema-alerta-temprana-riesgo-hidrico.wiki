@@ -239,7 +239,7 @@ Se mantuvieron los mismos roles principales.
 |---|---|---|
 | Mateo Ramírez Cabrera | **Experto** | Integró el firmware v8, el gateway, el módulo de IA y el bot de Telegram, instaló el sistema en la Raspberry Pi y llevó las pruebas de extremo a extremo con el prototipo real. |
 | Jorge Andrés Rodríguez Huertas | **Experto** | Preparó la microSD para el arranque automático de la Pi, participó en el despliegue y en las 11 pruebas en la universidad, y grabó la escena del control desde la nube y de la IA. |
-| Antonio Benítez Rueda | **Avanzado** | Revisó el tablero de Ubidots, los diagramas y el modelo de negocio frente al enunciado, grabó su parte del video y preparó el pitch. Su firmware v7 fue la base del v8. |
+| Antonio Benítez Rueda | **Experto** | Revisó el tablero de Ubidots, los diagramas y el modelo de negocio frente al enunciado, grabó su parte del video y preparó el pitch. Su firmware v7 fue la base del v8. |
 
 ---
 
